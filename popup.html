@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>有聊扫把</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="rules.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <svg viewBox="0 0 42 42" width="40" height="40" aria-hidden="true">
+      <rect width="42" height="42" rx="13" fill="#117469"/>
+      <g stroke="white" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M32 8 21 19M18 16l6 6-3 3-6-6zM15 19q-2 5-9 7 7 7 17 7l-2-8M12 30l4-4m1 6 2-4"/>
+        <path d="M11 8v6m-3-3h6m17 12v4m-2-2h4" stroke="#a5f3db"/>
+      </g>
+    </svg>
+    <div><h1>有聊扫把 <small id="version"></small></h1><p id="state">刷走推特营销号，留下活人味</p></div>
+    <input type="checkbox" id="enabled" role="switch" aria-label="开启本地过滤">
+  </header>
+  <main>
+    <section>
+      <div id="rules"></div>
+      <details id="grading">
+        <summary>评分标准 · 点帖下的分数看明细</summary>
+        <p>0 未命中 · 1–39 弱 · 40–69 中 · 70–100 强。两项独立，默认各 70 分触发。调阈值不会改变分数。预览未命中会单独标出。</p>
+        <p><b>营销</b>　同句组合识别福利、免绑卡、永不过期、注册/报名与金额单位。另识别财经看涨跟单指令、高涨幅+权威背书。</p>
+        <p>主帖蓝标 141–280 字 +5，更长 +10；只算已显示有效字数，不含网址。明细同时展示字符数、有效字数与是否截断。</p>
+        <p>热点跟推将「候选」与「触发折叠」分开，仅凭人名提及不单独折叠。X 标注的广告直接 100 分。</p>
+        <p><b>AI 文风</b>　这是风格分，不是 AI 生成概率。覆盖秘诀公开+分项拆解、顿悟、优越感、抽象拔高、重复开头与英文引用重写。</p>
+      </details>
+      <label class="check">未达阈值也显示评分<input id="showScores" type="checkbox"></label>
+      <label class="check">其他视频也显示「测音调」和折叠<input id="videoReview" type="checkbox"></label>
+    </section>
+    <section id="modelSetting">
+      <label class="check">离线 AI 模型 · 仅供参考<input id="localModel" type="checkbox"></label>
+      <p>内置 ProseGuard-ML，不上传帖子。少于 60 字不评分，250 字以下提示短文。模型分不是生成概率，不会触发折叠。</p>
+    </section>
+    <section id="learningSetting">
+      <label class="check">本地偏好学习 · 少看此类 / 误判<input id="learning" type="checkbox"></label>
+      <p>默认关闭。仅在本机保存抽象特征哈希，不保存原文或作者；调整幅度上限 ±20，与客观规则分分开显示。放行优先。</p>
+      <button id="resetLearning" type="button">重置偏好</button>
+    </section>
+    <section>
+      <label class="check">帖子操作栏显示「隐」本地屏蔽<input id="quick" type="checkbox"></label>
+      <details>
+        <summary id="manage">管理屏蔽与放行</summary>
+        <div id="people"></div>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <span>不在 X 拉黑 · 不上传帖子</span>
+    <button id="clear">清除去重与热点</button>
+  </footer>
+  <div id="note" role="status"></div>
+</body>
+</html>

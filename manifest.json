@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "有聊扫把",
+  "version": "3.0.0",
+  "description": "刷走推特营销号，留下活人味。在 X 本地评估中文文风与营销程度，过滤引流、币圈与重复文案，附离线 AI 参考分。",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self'"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "有聊扫把 · 过滤设置"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "rules.js",
+        "pitch.js",
+        "feed.js"
+      ],
+      "css": [
+        "feed.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
